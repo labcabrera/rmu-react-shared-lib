@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { worstLiveStatus } from './LiveIndicator';
+import { withLiveMessage } from './LiveMessages';
 import { clientId } from './client-id';
 import { parseEventStream } from './event-stream';
 import { gameNoticesText, gameNoticeText, type GameNotice, type NoticeTranslate } from './game-notice';
@@ -81,6 +82,16 @@ describe('gameNoticeText', () => {
     );
     expect(gameNoticesText(many, names, t)).toContain('live-game-updated');
     expect(gameNoticesText(distinct, names, t)).toBe('live-many-changes|Ana|||');
+  });
+});
+
+describe('withLiveMessage', () => {
+  it('keeps the latest messages', () => {
+    const five = [1, 2, 3, 4, 5].reduce(
+      (list, id) => withLiveMessage(list, { id, text: `m${id}` }),
+      [] as { id: number; text: string }[]
+    );
+    expect(five.map((each) => each.id)).toEqual([2, 3, 4, 5]);
   });
 });
 

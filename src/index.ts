@@ -199,6 +199,7 @@ export type { GameNotice, NoticeNames, NoticeTranslate } from './live/game-notic
 export { useGameEvents } from './live/useGameEvents';
 export type { GameEventsOptions, LiveStatus } from './live/useGameEvents';
 export { default as LiveIndicator, worstLiveStatus } from './live/LiveIndicator';
+export { MAX_LIVE_MESSAGES, useLiveMessages, withLiveMessage } from './live/LiveMessages';
 export type { Notify } from './app/NotificationProvider';
 
 // Data
