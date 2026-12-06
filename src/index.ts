@@ -189,6 +189,17 @@ export { enterSx, hoverLiftSx, useViewTransitionNavigate, viewTransitionName } f
 export { default as MfeRoot } from './app/MfeRoot';
 export { ErrorBoundary } from './app/ErrorBoundary';
 export { NotificationProvider, useApiNotify, useNotify } from './app/NotificationProvider';
+
+// Live updates of the tactical mode (workspace spec 111)
+export { CLIENT_HEADER, clientId } from './live/client-id';
+export { parseEventStream, readEventStream, StreamRefusedError } from './live/event-stream';
+export type { StreamMessage } from './live/event-stream';
+export { gameNoticeText, gameNoticesText } from './live/game-notice';
+export type { GameNotice, NoticeNames, NoticeTranslate } from './live/game-notice';
+export { useGameEvents } from './live/useGameEvents';
+export type { GameEventsOptions, LiveStatus } from './live/useGameEvents';
+export { default as LiveIndicator, worstLiveStatus } from './live/LiveIndicator';
+export { MAX_LIVE_MESSAGES, useLiveMessages, withLiveMessage } from './live/LiveMessages';
 export type { Notify } from './app/NotificationProvider';
 
 // Data
