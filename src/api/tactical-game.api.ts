@@ -90,13 +90,10 @@ export async function deleteTacticalGameFaction(
   factionId: string,
   auth: AuthContextProps
 ): Promise<TacticalGame> {
-  const url = `${apiTacticalUrl}/tactical-games/${gameId}/factions`;
-  const data = { factions: [factionId] };
-  return await callApi(auth, url, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
+  // A DELETE carries no body: the faction goes in the query
+  const query = new URLSearchParams({ factions: factionId });
+  const url = `${apiTacticalUrl}/tactical-games/${gameId}/factions?${query}`;
+  return await callApi(auth, url, { method: 'DELETE' });
 }
 
 export async function addActor(
@@ -142,13 +139,10 @@ export const isEnvironmentFaction = (factionId: string | null | undefined): bool
   factionId === ENVIRONMENT_FACTION_ID;
 
 export async function deleteActor(gameId: string, actorId: string, auth: AuthContextProps): Promise<TacticalGame> {
-  const data = { actors: [actorId] };
-  const url = `${apiTacticalUrl}/tactical-games/${gameId}/actors`;
-  return await callApi(auth, url, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
+  // A DELETE carries no body: the actor goes in the query
+  const query = new URLSearchParams({ actors: actorId });
+  const url = `${apiTacticalUrl}/tactical-games/${gameId}/actors?${query}`;
+  return await callApi(auth, url, { method: 'DELETE' });
 }
 
 export async function startRound(gameId: string, auth: AuthContextProps): Promise<TacticalGame> {
