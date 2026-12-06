@@ -249,12 +249,11 @@ export async function deleteCharacterTrait(
   dto: DeleteTraitDto,
   auth: AuthContextProps
 ): Promise<Character> {
-  const url = `${apiStrategicGameUrl}/characters/${characterId}/traits`;
-  return await callApi(auth, url, {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(dto),
-  });
+  // A DELETE carries no body: the trait goes in the query (rmu-api-strategic 0.8.0 or later)
+  const params = new URLSearchParams({ traitId: dto.traitId });
+  if (dto.specialization) params.set('specialization', dto.specialization);
+  const url = `${apiStrategicGameUrl}/characters/${characterId}/traits?${params.toString()}`;
+  return await callApi(auth, url, { method: 'DELETE' });
 }
 
 export async function updateCharacterTemporaryStat(
