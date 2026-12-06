@@ -1,6 +1,6 @@
 import type { AuthContextProps } from 'react-oidc-context';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { levelUpCharacter, levelUpSkill } from './character.api';
+import { deleteCharacterTrait, levelUpCharacter, levelUpSkill } from './character.api';
 import { isIntenseTrainingSkill } from './character.dto';
 
 const auth = { isAuthenticated: true, user: { access_token: 'token' } } as unknown as AuthContextProps;
@@ -21,6 +21,21 @@ afterEach(() => {
 });
 
 describe('character development api (spec 076)', () => {
+  it('removes a trait naming it in the query, without a body', async () => {
+    const fetchMock = mockFetch();
+    await deleteCharacterTrait('c1', { traitId: 'prodigy', specialization: 'body development' }, auth);
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.method).toBe('DELETE');
+    expect(init.body).toBeUndefined();
+    expect(String(url)).toMatch(/\/characters\/c1\/traits\?traitId=prodigy&specialization=body\+development$/);
+  });
+
+  it('leaves the specialization out when the trait has none', async () => {
+    const fetchMock = mockFetch();
+    await deleteCharacterTrait('c1', { traitId: 'prodigy' }, auth);
+    expect(call(fetchMock).url).toMatch(/\/characters\/c1\/traits\?traitId=prodigy$/);
+  });
+
   it('levels up a skill with the auto pool by default', async () => {
     const fetchMock = mockFetch();
     await levelUpSkill('c1', 'riding', 'horse', auth);
