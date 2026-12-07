@@ -450,7 +450,12 @@ export {
 export type { ItemCatalogFilterOptions, ItemSort } from './rmu/item/item-catalog';
 export { default as MoneyDisplay } from './rmu/item/MoneyDisplay';
 export { default as PriceBreakdownView, formatPriceFactorValue } from './rmu/item/PriceBreakdownView';
-export { default as ItemInventory } from './rmu/item/ItemInventory';
+export {
+  default as ItemInventory,
+  itemInstanceLabels,
+  itemTotalValue,
+  itemTotalWeight,
+} from './rmu/item/ItemInventory';
 export type { ItemAction } from './rmu/item/ItemInventory';
 export { formatMoney, roundGold, toCoins } from './rmu/item/money';
 export type { Coin, CoinAmount } from './rmu/item/money';
