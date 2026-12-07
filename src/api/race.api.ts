@@ -46,6 +46,20 @@ export async function updateRace(raceId: string, data: UpdateRaceDto, auth: Auth
   });
 }
 
+/** Sets or removes (null) the gold a warband pays for the race per level (spec 116). */
+export async function updateRaceWarbandCosts(
+  race: Pick<Race, 'id' | 'version'>,
+  warbandCosts: number[] | null,
+  auth: AuthContextProps
+): Promise<Race> {
+  const url = `${apiCoreUrl}/races/${race.id}`;
+  return await callApi(auth, url, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ version: race.version, warbandCosts }),
+  });
+}
+
 export async function deleteRace(raceId: string, auth: AuthContextProps): Promise<void> {
   const url = `${apiCoreUrl}/races/${raceId}`;
   return await callApi(auth, url, { method: 'DELETE' });
