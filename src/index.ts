@@ -266,7 +266,7 @@ export { FilterPanelToggle, ListResultsBar, useFilterPanelOpen } from './templat
 export type { ListPageFilterState, ListPageProps } from './templates/ListPage';
 export { default as FilterPanel, FilterSection } from './templates/FilterPanel';
 export { default as DetailPage } from './templates/DetailPage';
-export type { DetailPageProps } from './templates/DetailPage';
+export type { DetailMenuAction, DetailPageProps } from './templates/DetailPage';
 export { default as FormPage } from './templates/FormPage';
 export type { FormPageProps } from './templates/FormPage';
 export { default as CardGrid } from './templates/CardGrid';
@@ -450,7 +450,12 @@ export {
 export type { ItemCatalogFilterOptions, ItemSort } from './rmu/item/item-catalog';
 export { default as MoneyDisplay } from './rmu/item/MoneyDisplay';
 export { default as PriceBreakdownView, formatPriceFactorValue } from './rmu/item/PriceBreakdownView';
-export { default as ItemInventory } from './rmu/item/ItemInventory';
+export {
+  default as ItemInventory,
+  itemInstanceLabels,
+  itemTotalValue,
+  itemTotalWeight,
+} from './rmu/item/ItemInventory';
 export type { ItemAction } from './rmu/item/ItemInventory';
 export { formatMoney, roundGold, toCoins } from './rmu/item/money';
 export type { Coin, CoinAmount } from './rmu/item/money';
