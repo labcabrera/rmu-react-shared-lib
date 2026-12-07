@@ -21,6 +21,8 @@ export type Race = {
   baseHits: number;
   baseDevPoints: number;
   baseAt: number;
+  /** Gold a warband pays for a character of this race at levels 1 to 5 (spec 116), or null when it is not recruited. */
+  warbandCosts?: number[] | null;
   defaultLanguage: string | null;
   talents: string[];
   traits: RaceTrait[];
@@ -93,6 +95,9 @@ export type CreateRaceDto = {
   /** Only an admin may send `system` (spec 063). */
   entitySource?: EntityType;
 };
+
+/** Levels a warband recruits at (spec 116). */
+export const WARBAND_LEVELS = [1, 2, 3, 4, 5] as const;
 
 export type UpdateRaceDto = {
   id: string;

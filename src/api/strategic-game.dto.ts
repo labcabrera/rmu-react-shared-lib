@@ -174,6 +174,15 @@ export interface StrategicGameOptions {
    * created in the game gets the silver pieces of its category per level as gold coins.
    */
   startingWealth?: StartingWealth;
+  /**
+   * Warband mode (workspace spec 116, default false): a faction starts with `warbandStartingGold` and buys its
+   * characters as recruits, with the warband cost of their race and level; no starting wealth.
+   */
+  warbandMode?: boolean;
+  /** Gold of a new faction in warband mode (default 75). */
+  warbandStartingGold?: number;
+  /** Gold of rolling the stats of a recruit again (default 5). */
+  warbandRerollCost?: number;
 }
 
 /** Wealth categories of the starting money and their silver pieces per level (Core Law table 6-0b, spec 079). */
@@ -255,7 +264,16 @@ export interface GroupXpResult {
 
 export type CreateStrategicGameDto = Omit<
   StrategicGame,
-  'id' | 'realmName' | 'status' | 'owner' | 'calendar' | 'version' | 'access' | 'members' | 'joinRequests' | 'realmReadable'
+  | 'id'
+  | 'realmName'
+  | 'status'
+  | 'owner'
+  | 'calendar'
+  | 'version'
+  | 'access'
+  | 'members'
+  | 'joinRequests'
+  | 'realmReadable'
 > & {
   /** A new game always starts at day 1 (spec 065). */
   calendar?: { startDate?: string };
@@ -264,7 +282,16 @@ export type CreateStrategicGameDto = Omit<
 export type UpdateStrategicGameDto = Partial<
   Omit<
     StrategicGame,
-    'id' | 'realmId' | 'realmName' | 'status' | 'owner' | 'calendar' | 'access' | 'members' | 'joinRequests' | 'realmReadable'
+    | 'id'
+    | 'realmId'
+    | 'realmName'
+    | 'status'
+    | 'owner'
+    | 'calendar'
+    | 'access'
+    | 'members'
+    | 'joinRequests'
+    | 'realmReadable'
   >
 > & {
   /** Start date and a correction of the elapsed days, which applies no effects (spec 065). */
