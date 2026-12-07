@@ -1,3 +1,22 @@
+# [0.3.0](https://github.com/labcabrera/rmu-react-shared-lib/compare/0.2.0...0.3.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* remove a character trait without a request body ([048ca2d](https://github.com/labcabrera/rmu-react-shared-lib/commit/048ca2d0d8545c7923479f3a98167217b9ec423d))
+* remove actors and factions of a tactical game without a delete body ([9f5e44f](https://github.com/labcabrera/rmu-react-shared-lib/commit/9f5e44fb8f0929427e6b29d5479d5f353ba9b7c6))
+
+
+### Features
+
+* crossed swords icon for the melee attack ([138c40d](https://github.com/labcabrera/rmu-react-shared-lib/commit/138c40d8ccc47aea352b188837f6042dee06fdcb))
+* export the value, weight and labels of an inventory item ([b2c22fe](https://github.com/labcabrera/rmu-react-shared-lib/commit/b2c22fed345d9a86127ce41dbb4ac44178331911))
+* hit point bar by health and actions menu in the detail page ([8363082](https://github.com/labcabrera/rmu-react-shared-lib/commit/8363082a0f980facbe80c3dde1f54d8f911c5cf3))
+* live messages that stay in the lower right corner until closed ([14f58fa](https://github.com/labcabrera/rmu-react-shared-lib/commit/14f58faf0ae51f21a76749c5286c8063e82f406d))
+* live updates of a tactical game ([1cac538](https://github.com/labcabrera/rmu-react-shared-lib/commit/1cac53874dcaa8d5b62412546d050b3b7e5f18dc))
+* recruits of a warband and warband options of a game ([c8f5abb](https://github.com/labcabrera/rmu-react-shared-lib/commit/c8f5abb8420c13a1ff7fad3505e1a58ae7f415be))
+* warband costs of a race ([54c7085](https://github.com/labcabrera/rmu-react-shared-lib/commit/54c7085fa533df32fdd90b85f27ed4eecc6ca735))
+
 # [0.2.0](https://github.com/labcabrera/rmu-react-shared-lib/compare/0.1.4...0.2.0) (2026-11-11)
 
 
