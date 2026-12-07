@@ -1,8 +1,25 @@
 import React, { ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import DeleteIcon from '@mui/icons-material/Delete';
 import EditDocumentIcon from '@mui/icons-material/EditDocument';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import { Accordion, AccordionDetails, AccordionSummary, Box, Button, Typography } from '@mui/material';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import RefreshIcon from '@mui/icons-material/Refresh';
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Button,
+  Divider,
+  IconButton,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+  Tooltip,
+  Typography,
+} from '@mui/material';
 import DeleteButton from '../buttons/DeleteButton';
 import EditButton from '../buttons/EditButton';
 import RefreshButton from '../buttons/RefreshButton';
@@ -16,6 +33,14 @@ import ErrorState from '../ui/states/ErrorState';
 import LoadingState from '../ui/states/LoadingState';
 import { usePhone } from './responsive';
 import { Breadcrumb } from './types';
+
+/** A secondary action of the page, shown with its label in the menu of the header. */
+export interface DetailMenuAction {
+  key: string;
+  label: string;
+  icon?: ReactNode;
+  onClick: () => void;
+}
 
 export interface DetailPageProps<T> {
   breadcrumbs: Breadcrumb[];
@@ -40,6 +65,12 @@ export interface DetailPageProps<T> {
    * icons read as one group. They come first; Edit, the only labelled button, closes the row.
    */
   actions?: (entity: T) => ReactNode[];
+  /**
+   * Secondary actions for a menu at the end of the header. With it the header keeps only `actions` and Edit in sight:
+   * refresh and delete move into the menu too, each with its label, and delete goes last, apart and in the error
+   * color, so it is not pressed by mistake.
+   */
+  menuActions?: (entity: T) => DetailMenuAction[];
   /** Shows the raw JSON in a collapsed TechnicalInfo panel (default true). */
   technicalInfo?: boolean;
 }
@@ -56,11 +87,13 @@ export default function DetailPage<T>({
   onDelete,
   deleteMessage,
   actions,
+  menuActions,
   technicalInfo = true,
 }: DetailPageProps<T>) {
   const { t } = useTranslation();
   const isPhone = usePhone();
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const { entity, error, notFound } = state;
 
   if (!entity) {
@@ -70,12 +103,60 @@ export default function DetailPage<T>({
     return <LayoutBase breadcrumbs={breadcrumbs}>{content}</LayoutBase>;
   }
 
+  /** Runs the action of a menu entry once the menu is closed. */
+  const pick = (action: () => void) => () => {
+    setMenuAnchor(null);
+    action();
+  };
+
+  const renderMenu = (entries: DetailMenuAction[]) => (
+    <>
+      <Tooltip title={t('more-actions')}>
+        <IconButton
+          aria-label={t('more-actions')}
+          aria-haspopup="menu"
+          color="primary"
+          onClick={(event) => setMenuAnchor(event.currentTarget)}
+        >
+          <MoreVertIcon />
+        </IconButton>
+      </Tooltip>
+      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)}>
+        {entries.map((entry) => (
+          <MenuItem key={entry.key} onClick={pick(entry.onClick)}>
+            {entry.icon && <ListItemIcon>{entry.icon}</ListItemIcon>}
+            <ListItemText>{entry.label}</ListItemText>
+          </MenuItem>
+        ))}
+        <MenuItem onClick={pick(state.refresh)}>
+          <ListItemIcon>
+            <RefreshIcon fontSize="small" />
+          </ListItemIcon>
+          <ListItemText>{t('refresh')}</ListItemText>
+        </MenuItem>
+        {onDelete && <Divider />}
+        {onDelete && (
+          <MenuItem onClick={pick(() => setDeleteOpen(true))} sx={{ color: 'error.main' }}>
+            <ListItemIcon sx={{ color: 'inherit' }}>
+              <DeleteIcon fontSize="small" />
+            </ListItemIcon>
+            <ListItemText>{t('delete')}</ListItemText>
+          </MenuItem>
+        )}
+      </Menu>
+    </>
+  );
+
   const headerActions = [
     ...(actions?.(entity) ?? []).map((action, index) => (
       <React.Fragment key={`action-${index}`}>{action}</React.Fragment>
     )),
-    <RefreshButton key="refresh" onClick={state.refresh} />,
-    ...(onDelete ? [<DeleteButton key="delete" onClick={() => setDeleteOpen(true)} />] : []),
+    ...(menuActions
+      ? []
+      : [
+          <RefreshButton key="refresh" onClick={state.refresh} />,
+          ...(onDelete ? [<DeleteButton key="delete" onClick={() => setDeleteOpen(true)} />] : []),
+        ]),
     // The primary action goes last, with its label, after the group of icons.
     ...(onEdit
       ? [
@@ -95,6 +176,7 @@ export default function DetailPage<T>({
           ),
         ]
       : []),
+    ...(menuActions ? [<React.Fragment key="menu">{renderMenu(menuActions(entity))}</React.Fragment>] : []),
   ];
 
   const technical = technicalInfo && (

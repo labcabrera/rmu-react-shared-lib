@@ -266,7 +266,7 @@ export { FilterPanelToggle, ListResultsBar, useFilterPanelOpen } from './templat
 export type { ListPageFilterState, ListPageProps } from './templates/ListPage';
 export { default as FilterPanel, FilterSection } from './templates/FilterPanel';
 export { default as DetailPage } from './templates/DetailPage';
-export type { DetailPageProps } from './templates/DetailPage';
+export type { DetailMenuAction, DetailPageProps } from './templates/DetailPage';
 export { default as FormPage } from './templates/FormPage';
 export type { FormPageProps } from './templates/FormPage';
 export { default as CardGrid } from './templates/CardGrid';
