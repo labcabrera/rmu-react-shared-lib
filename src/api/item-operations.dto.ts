@@ -27,7 +27,10 @@ export type ItemLedgerKind =
   | 'gem-unset'
   /** Workspace spec 068: units spent in a tactical game. */
   | 'consumed'
-  | 'starting-wealth';
+  | 'starting-wealth'
+  /** Workspace spec 116: a recruit of a warband and a new roll of its stats. */
+  | 'recruit'
+  | 'recruit-reroll';
 
 /** Who pays a purchase of a character: its coins, its faction, or its coins and then the faction. */
 export type PayerMode = 'holder' | 'faction' | 'split';

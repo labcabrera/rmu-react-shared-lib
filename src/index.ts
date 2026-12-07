@@ -114,6 +114,8 @@ export * from './api/enumerations.dto';
 export * from './api/chronicle.api';
 export * from './api/chronicle.dto';
 export * from './api/faction.api';
+export * from './api/recruit.api';
+export * from './api/recruit.dto';
 export * from './api/fighting-style.api';
 export * from './api/fighting-style.dto';
 export * from './api/faction.dto';

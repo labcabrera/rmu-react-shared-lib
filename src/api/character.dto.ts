@@ -1,6 +1,6 @@
-import type { LostLimb } from './health-079.dto';
-import type { StrategicAccess } from './faction.dto';
 import { NamedEntity } from './common.dto';
+import type { StrategicAccess } from './faction.dto';
+import type { LostLimb } from './health-079.dto';
 import { CharacterCondition, Injury } from './health.dto';
 import type { Spell } from './spell.dto';
 import type { CharacterTemporaryModifier } from './temporary-modifier.dto';
@@ -94,6 +94,8 @@ export interface CreateCharacterDto {
   imageUrl: string | undefined;
   /** Optional culture: its ranks are applied before level 1 without spending development points. */
   culture?: CreateCharacterCultureDto;
+  /** Recruit the character is created from (workspace spec 116): required in a game in warband mode. */
+  recruitId?: string;
 }
 
 /**
@@ -599,4 +601,3 @@ export interface KnownSpellList {
   listTypeModifier: number;
   spells: KnownSpell[];
 }
-
