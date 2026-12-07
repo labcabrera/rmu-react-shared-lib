@@ -9,11 +9,11 @@ import MedicalServicesIcon from '@mui/icons-material/MedicalServices';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 import PanToolIcon from '@mui/icons-material/PanTool';
 import ShuffleIcon from '@mui/icons-material/Shuffle';
-import SportsMartialArtsIcon from '@mui/icons-material/SportsMartialArts';
 import SwapHorizIcon from '@mui/icons-material/SwapHoriz';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { Theme } from '@mui/material';
 import { gameColors } from '../../theme/tokens';
+import CrossedSwordsIcon from './CrossedSwordsIcon';
 
 /** Action types of the combat dashboard, as the tactical API names them. */
 export type CombatActionType =
@@ -40,14 +40,7 @@ export type CombatActionCategory = 'melee' | 'ranged' | 'movement' | 'maneuver' 
  * readiness (spec 011): below its minimum AP, unable to reach it this round, with its maximum AP, or held.
  */
 export type CombatActionState =
-  | 'pending'
-  | 'waiting'
-  | 'resolved'
-  | 'failed'
-  | 'blocked'
-  | 'unreachable'
-  | 'optimal'
-  | 'held';
+  'pending' | 'waiting' | 'resolved' | 'failed' | 'blocked' | 'unreachable' | 'optimal' | 'held';
 
 type ActionTypeInfo = {
   category: CombatActionCategory;
@@ -57,7 +50,7 @@ type ActionTypeInfo = {
 };
 
 export const combatActionTypes: Record<CombatActionType, ActionTypeInfo> = {
-  melee_attack: { category: 'melee', labelKey: 'melee_attack', icon: () => <SportsMartialArtsIcon /> },
+  melee_attack: { category: 'melee', labelKey: 'melee_attack', icon: () => <CrossedSwordsIcon /> },
   ranged_attack: { category: 'ranged', labelKey: 'ranged_attack', icon: () => <GpsFixedIcon /> },
   movement: { category: 'movement', labelKey: 'movement', icon: () => <DirectionsRunIcon /> },
   maneuver: { category: 'maneuver', labelKey: 'maneuver', icon: () => <ShuffleIcon /> },
