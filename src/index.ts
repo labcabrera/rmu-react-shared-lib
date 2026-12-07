@@ -114,6 +114,8 @@ export * from './api/enumerations.dto';
 export * from './api/chronicle.api';
 export * from './api/chronicle.dto';
 export * from './api/faction.api';
+export * from './api/recruit.api';
+export * from './api/recruit.dto';
 export * from './api/fighting-style.api';
 export * from './api/fighting-style.dto';
 export * from './api/faction.dto';
@@ -189,6 +191,17 @@ export { enterSx, hoverLiftSx, useViewTransitionNavigate, viewTransitionName } f
 export { default as MfeRoot } from './app/MfeRoot';
 export { ErrorBoundary } from './app/ErrorBoundary';
 export { NotificationProvider, useApiNotify, useNotify } from './app/NotificationProvider';
+
+// Live updates of the tactical mode (workspace spec 111)
+export { CLIENT_HEADER, clientId } from './live/client-id';
+export { parseEventStream, readEventStream, StreamRefusedError } from './live/event-stream';
+export type { StreamMessage } from './live/event-stream';
+export { gameNoticeText, gameNoticesText } from './live/game-notice';
+export type { GameNotice, NoticeNames, NoticeTranslate } from './live/game-notice';
+export { useGameEvents } from './live/useGameEvents';
+export type { GameEventsOptions, LiveStatus } from './live/useGameEvents';
+export { default as LiveIndicator, worstLiveStatus } from './live/LiveIndicator';
+export { MAX_LIVE_MESSAGES, useLiveMessages, withLiveMessage } from './live/LiveMessages';
 export type { Notify } from './app/NotificationProvider';
 
 // Data
@@ -255,7 +268,7 @@ export { FilterPanelToggle, ListResultsBar, useFilterPanelOpen } from './templat
 export type { ListPageFilterState, ListPageProps } from './templates/ListPage';
 export { default as FilterPanel, FilterSection } from './templates/FilterPanel';
 export { default as DetailPage } from './templates/DetailPage';
-export type { DetailPageProps } from './templates/DetailPage';
+export type { DetailMenuAction, DetailPageProps } from './templates/DetailPage';
 export { default as FormPage } from './templates/FormPage';
 export type { FormPageProps } from './templates/FormPage';
 export { default as CardGrid } from './templates/CardGrid';
@@ -439,7 +452,12 @@ export {
 export type { ItemCatalogFilterOptions, ItemSort } from './rmu/item/item-catalog';
 export { default as MoneyDisplay } from './rmu/item/MoneyDisplay';
 export { default as PriceBreakdownView, formatPriceFactorValue } from './rmu/item/PriceBreakdownView';
-export { default as ItemInventory } from './rmu/item/ItemInventory';
+export {
+  default as ItemInventory,
+  itemInstanceLabels,
+  itemTotalValue,
+  itemTotalWeight,
+} from './rmu/item/ItemInventory';
 export type { ItemAction } from './rmu/item/ItemInventory';
 export { formatMoney, roundGold, toCoins } from './rmu/item/money';
 export type { Coin, CoinAmount } from './rmu/item/money';

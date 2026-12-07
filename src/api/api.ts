@@ -1,5 +1,6 @@
 import { type AuthContextProps } from 'react-oidc-context';
 import { ApiError } from '../data/api-error';
+import { CLIENT_HEADER, clientId } from '../live/client-id';
 
 export interface Pagination {
   page: number;
@@ -16,6 +17,8 @@ export interface Page<T> {
 async function send(url: string, init: RequestInit, token: string): Promise<Response> {
   const headers = new Headers(init.headers as HeadersInit);
   headers.set('Authorization', `Bearer ${token}`);
+  // Workspace spec 111: the live streams echo it, so this tab ignores the notices of its own writes.
+  headers.set(CLIENT_HEADER, clientId());
   try {
     return await fetch(url, { ...init, headers });
   } catch (err) {
