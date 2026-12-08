@@ -187,8 +187,6 @@ export interface StrategicGameOptions {
   warbandFlawChance?: number;
   /** Random flaws of a recruit at most (1 to 3, default 1). */
   warbandMaxFlaws?: number;
-  /** Development points the random flaws give back (default `full`). */
-  warbandFlawPoints?: WarbandFlawPoints;
 }
 
 /** Wealth categories of the starting money and their silver pieces per level (Core Law table 6-0b, spec 079). */
@@ -203,8 +201,6 @@ export const STARTING_WEALTH_SP_PER_LEVEL = {
 export type StartingWealth = keyof typeof STARTING_WEALTH_SP_PER_LEVEL;
 export const STARTING_WEALTHS = Object.keys(STARTING_WEALTH_SP_PER_LEVEL) as StartingWealth[];
 
-export const WARBAND_FLAW_POINTS = ['full', 'half', 'none'] as const;
-export type WarbandFlawPoints = (typeof WARBAND_FLAW_POINTS)[number];
 /** Random flaws a recruit can have at most. */
 export const WARBAND_FLAWS_LIMIT = 3;
 
