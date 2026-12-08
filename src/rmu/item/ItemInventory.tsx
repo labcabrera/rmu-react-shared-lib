@@ -108,7 +108,7 @@ const ItemRow: FC<{
       data-highlighted={highlighted || undefined}
       aria-label={name}
     >
-      <ItemThumb item={item} size={44} disabled={!!item.condition?.broken} />
+      <ItemThumb item={item} size={44} broken={!!item.condition?.broken} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', flexWrap: 'wrap' }} useFlexGap>
           <Typography variant="body1" sx={{ fontWeight: 600 }} noWrap>

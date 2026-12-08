@@ -414,7 +414,7 @@ export type { ItemFeatureSection } from './rmu/item/ItemFeaturesView';
 export { catalogUnitValue, strategicItemUnitValue } from './rmu/item/item-value';
 export type { UnitValueSource } from './rmu/item/item-value';
 export type { ItemFeatureLine, ItemFeatureSource, ItemFeatureTranslate } from './rmu/item/ItemFeatureChips';
-export { default as ItemThumb, itemImageUrl } from './rmu/item/ItemThumb';
+export { default as ItemThumb, brokenItemVeilSx, itemImageUrl } from './rmu/item/ItemThumb';
 export {
   default as ItemCard,
   itemCatalogColumns,
