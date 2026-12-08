@@ -1,3 +1,13 @@
+# [0.4.0](https://github.com/labcabrera/rmu-react-shared-lib/compare/0.3.0...0.4.0) (2026-12-08)
+
+
+### Features
+
+* item thumbnails in their own colours, red veil when broken ([712140b](https://github.com/labcabrera/rmu-react-shared-lib/commit/712140be8b854b686f8d80beb2a04a0eb978c988))
+* random flaws of a recruit give no development points ([5afd72a](https://github.com/labcabrera/rmu-react-shared-lib/commit/5afd72a8769cb555bbf9c64aadedd34284ac250e))
+* translated names and descriptions of talents and flaws ([510adca](https://github.com/labcabrera/rmu-react-shared-lib/commit/510adca0ac70b92b12a8092b8939132575c33acc))
+* types of the random flaws of a warband ([0715a87](https://github.com/labcabrera/rmu-react-shared-lib/commit/0715a87ac41f89e20b8ba9bf343a281b36d166ce))
+
 # [0.3.0](https://github.com/labcabrera/rmu-react-shared-lib/compare/0.2.0...0.3.0) (2026-12-07)
 
 
