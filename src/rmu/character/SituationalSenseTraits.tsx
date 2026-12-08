@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Chip, Stack, Typography } from '@mui/material';
 import { Character, CharacterSkill, CharacterTrait } from '../../api/character.dto';
 import { isSenseTrait, SENSE_SKILL_IDS } from '../../api/combat-talents.dto';
+import { useTraitName } from '../../i18n/trait-text';
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -20,6 +21,7 @@ const SituationalSenseTraits: FC<{
   traits: Character['traits'] | undefined;
 }> = ({ skill, traits }) => {
   const { t } = useTranslation();
+  const traitName = useTraitName();
   if (!SENSE_SKILL_IDS.includes(skill.skillId)) return null;
   const senses = senseTraitsOf(traits);
   if (senses.length === 0) return null;
@@ -34,7 +36,9 @@ const SituationalSenseTraits: FC<{
             key={trait.traitId}
             size="small"
             variant="outlined"
-            label={trait.tier ? `${t(trait.traitName)} ${ROMAN[trait.tier] ?? trait.tier}` : t(trait.traitName)}
+            label={[traitName(trait.traitId, trait.traitName), trait.tier ? (ROMAN[trait.tier] ?? trait.tier) : '']
+              .filter(Boolean)
+              .join(' ')}
           />
         ))}
       </Stack>

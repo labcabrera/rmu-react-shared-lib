@@ -8,6 +8,7 @@ import { fetchEnumerations } from '../api/enumerations.api';
 import { fetchTraits } from '../api/trait.api';
 import { Trait, traitCategories } from '../api/trait.dto';
 import CategorySeparator from '../display/CategorySeparator';
+import { useTraitDescription, useTraitName } from '../i18n/trait-text';
 
 const TraitSelector: FC<{
   realmId?: string;
@@ -18,6 +19,8 @@ const TraitSelector: FC<{
 }> = ({ realmId, onTraitChange, onTierChange, onSpecializationChange, onError }) => {
   const auth = useAuth();
   const { t } = useTranslation();
+  const traitName = useTraitName();
+  const traitDescription = useTraitDescription();
   const availableCategories = traitCategories;
   const [availableTraits, setAvailableTraits] = useState<Trait[]>([]);
   const [availableSpecializations, setAvailableSpecializations] = useState<string[]>();
@@ -88,12 +91,14 @@ const TraitSelector: FC<{
           <CategorySeparator text={t('trait')} />
           <SelectionList
             value={selectedTrait}
-            options={availableTraits}
+            options={[...availableTraits].sort((a, b) =>
+              traitName(a.id, a.name).localeCompare(traitName(b.id, b.name))
+            )}
             onChange={(value: any) => setSelectedTrait(value as Trait)}
             formatter={(value: any) => {
               return (
                 <>
-                  {t(value.id)}
+                  {traitName(value.id, value.name)}
                   {value.specialization && <EditSquareIcon sx={{ ml: 1, fontSize: '0.8em' }} />}
                 </>
               );
@@ -103,8 +108,8 @@ const TraitSelector: FC<{
       )}
       {selectedTrait && (
         <Grid size={12}>
-          <Typography sx={{ mt: 3 }} color="secondary">
-            {selectedTrait.description}
+          <Typography sx={{ mt: 3, whiteSpace: 'pre-line' }} color="secondary">
+            {traitDescription(selectedTrait.id, selectedTrait.description)}
           </Typography>
         </Grid>
       )}

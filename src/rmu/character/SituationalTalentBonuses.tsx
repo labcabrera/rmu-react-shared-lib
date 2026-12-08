@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Chip, Stack, Tooltip, Typography } from '@mui/material';
 import { Character, CharacterSkill } from '../../api/character.dto';
 import { situationalTraitsForSkill } from '../../api/talents-079.dto';
+import { useTraitName } from '../../i18n/trait-text';
 
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -16,11 +17,12 @@ const SituationalTalentBonuses: FC<{
   traits: Character['traits'] | undefined;
 }> = ({ skill, traits }) => {
   const { t } = useTranslation();
+  const traitName = useTraitName();
   const bonuses = situationalTraitsForSkill(skill, traits);
   if (bonuses.length === 0) return null;
   const nameOf = (traitId: string) => {
     const trait = (traits ?? []).find((each) => each.traitId === traitId);
-    return t(trait?.traitName ?? traitId);
+    return traitName(traitId, trait?.traitName);
   };
   return (
     <Stack spacing={0.5} data-testid="situational-talent-bonuses">
