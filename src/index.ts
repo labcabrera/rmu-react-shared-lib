@@ -222,6 +222,8 @@ export {
 export type { SpellText } from './i18n/spell-text';
 export { SKILL_TEXT_NAMESPACE, useSkillText } from './i18n/skill-text';
 export type { SkillText } from './i18n/skill-text';
+export { TRAIT_NAME_NAMESPACE, TRAIT_TEXT_NAMESPACE, useTraitDescription, useTraitName } from './i18n/trait-text';
+export type { TraitText } from './i18n/trait-text';
 export { formatCampaignDate, formatElapsedTime } from './utils/campaign-date';
 export { usePagedQuery } from './data/usePagedQuery';
 export type { PagedFetcher, PagedQuery, PagedQueryOptions } from './data/usePagedQuery';
@@ -414,7 +416,7 @@ export type { ItemFeatureSection } from './rmu/item/ItemFeaturesView';
 export { catalogUnitValue, strategicItemUnitValue } from './rmu/item/item-value';
 export type { UnitValueSource } from './rmu/item/item-value';
 export type { ItemFeatureLine, ItemFeatureSource, ItemFeatureTranslate } from './rmu/item/ItemFeatureChips';
-export { default as ItemThumb, itemImageUrl } from './rmu/item/ItemThumb';
+export { default as ItemThumb, brokenItemVeilSx, itemImageUrl } from './rmu/item/ItemThumb';
 export {
   default as ItemCard,
   itemCatalogColumns,
