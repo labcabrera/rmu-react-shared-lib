@@ -6,6 +6,14 @@ export interface RecruitStat {
   temporary: number;
 }
 
+/** A random flaw of a recruit (workspace spec 117). It gives no development points back. */
+export interface RecruitFlaw {
+  traitId: string;
+  traitName: string;
+  tier?: number;
+  specialization?: string;
+}
+
 /**
  * A character a warband bought and has not created yet (workspace spec 116): its race, its level and the stats the
  * server rolled.
@@ -19,6 +27,8 @@ export interface Recruit {
   raceName: string;
   level: number;
   statistics: Record<StatKey, RecruitStat>;
+  /** Random flaws, rolled with the stats; missing in an older API. */
+  flaws?: RecruitFlaw[];
   /** Gold paid for the race and the level. */
   cost: number;
   /** Times its stats were rolled again, and the gold that took. */

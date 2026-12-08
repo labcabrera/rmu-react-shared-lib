@@ -183,6 +183,10 @@ export interface StrategicGameOptions {
   warbandStartingGold?: number;
   /** Gold of rolling the stats of a recruit again (default 5). */
   warbandRerollCost?: number;
+  /** Chance (0 to 100, default 0) of each random flaw of a recruit, from the table of the realm (workspace spec 117). */
+  warbandFlawChance?: number;
+  /** Random flaws of a recruit at most (1 to 3, default 1). */
+  warbandMaxFlaws?: number;
 }
 
 /** Wealth categories of the starting money and their silver pieces per level (Core Law table 6-0b, spec 079). */
@@ -196,6 +200,9 @@ export const STARTING_WEALTH_SP_PER_LEVEL = {
 } as const;
 export type StartingWealth = keyof typeof STARTING_WEALTH_SP_PER_LEVEL;
 export const STARTING_WEALTHS = Object.keys(STARTING_WEALTH_SP_PER_LEVEL) as StartingWealth[];
+
+/** Random flaws a recruit can have at most. */
+export const WARBAND_FLAWS_LIMIT = 3;
 
 export const TALENT_POLICIES = ['free', 'race-points-at-creation', 'flaw-points-at-creation'] as const;
 export type TalentPolicy = (typeof TALENT_POLICIES)[number];

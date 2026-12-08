@@ -335,7 +335,8 @@ export interface TraitPayment {
   level: number;
 }
 
-export type CharacterTraitSource = 'character' | 'race';
+/** `recruit`: a random flaw of a warband recruit (workspace spec 117); only the game master changes it. */
+export type CharacterTraitSource = 'character' | 'race' | 'recruit';
 
 export interface CharacterSkill {
   id: string;
