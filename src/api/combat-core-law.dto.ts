@@ -127,6 +127,9 @@ export interface ResolveAlertDto {
   outcome?: MentalFocusOutcome | 'confirmed';
   /** Workspace spec 079, C1: the side of a confirmed limb-loss alert whose injury has none. */
   side?: 'left' | 'right';
+  /** Workspace spec 119: the roll of an `iron-grip` or `passive-check` alert, and the bonus used instead of the alert's. */
+  roll?: number;
+  bonus?: number;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
