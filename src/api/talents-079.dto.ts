@@ -100,6 +100,9 @@ export const SITUATIONAL_CONDITIONS = [
   'wake-up',
   'fall-control',
   'perceive-by-smell',
+  // Workspace spec 119: Composure, and Violent Prejudice in social maneuvers
+  'high-stress',
+  'hated-race',
 ] as const;
 export type SituationalCondition = (typeof SITUATIONAL_CONDITIONS)[number];
 
@@ -127,7 +130,14 @@ export const SITUATIONAL_TRAIT_BONUSES: SituationalTraitBonus[] = [
     condition: 'calm-or-persuade',
     mode: 'ticked',
   },
-  { traitId: 'empathy', skills: ['social-awareness'], valuePerTier: 50, fixed: true, condition: 'read-emotions', mode: 'ticked' },
+  {
+    traitId: 'empathy',
+    skills: ['social-awareness'],
+    valuePerTier: 50,
+    fixed: true,
+    condition: 'read-emotions',
+    mode: 'ticked',
+  },
   {
     traitId: 'animal-empathy',
     skills: ['animal-handling', 'riding'],
@@ -136,9 +146,30 @@ export const SITUATIONAL_TRAIT_BONUSES: SituationalTraitBonus[] = [
     condition: 'animal-of-its-type',
     mode: 'ticked',
   },
+  {
+    traitId: 'composure',
+    skills: ['influence', 'leadership'],
+    valuePerTier: 10,
+    condition: 'high-stress',
+    mode: 'ticked',
+  },
   { traitId: 'extra-joints', valuePerTier: 20, fixed: true, condition: 'flexible-limb', mode: 'ticked' },
-  { traitId: 'light-sleeper', skills: ['perception'], valuePerTier: 25, fixed: true, condition: 'wake-up', mode: 'ticked' },
-  { traitId: 'heavy-sleeper', skills: ['perception'], valuePerTier: -25, fixed: true, condition: 'wake-up', mode: 'ticked' },
+  {
+    traitId: 'light-sleeper',
+    skills: ['perception'],
+    valuePerTier: 25,
+    fixed: true,
+    condition: 'wake-up',
+    mode: 'ticked',
+  },
+  {
+    traitId: 'heavy-sleeper',
+    skills: ['perception'],
+    valuePerTier: -25,
+    fixed: true,
+    condition: 'wake-up',
+    mode: 'ticked',
+  },
   {
     traitId: 'wings-vestigial',
     valuePerTier: 10,
@@ -167,6 +198,8 @@ export interface SituationalTraitOption {
   specialization?: string;
   /** Golden Throat on Singing: the bonus of Perfect Pitch or Musical the sheet already counts. */
   replaces?: number;
+  /** It starts ticked (Composure, workspace spec 119). */
+  defaultTicked?: boolean;
 }
 
 /** Fields `ResolveManeuverDto` gains. */
@@ -180,7 +213,7 @@ export interface ResolveManeuverTalentFields {
 /** The situational talents of a character sheet that may help a skill (for the sheet chips; they are not in the total). */
 export const situationalTraitsForSkill = (
   skill: { skillId: string; specialization?: string | null },
-  traits: { traitId: string; tier?: number | null; missingReference?: boolean }[] | undefined,
+  traits: { traitId: string; tier?: number | null; missingReference?: boolean }[] | undefined
 ): { traitId: string; tier: number; value: number; condition: SituationalCondition }[] =>
   SITUATIONAL_TRAIT_BONUSES.flatMap((entry) => {
     const trait = (traits ?? []).find((each) => each.traitId === entry.traitId && !each.missingReference);
@@ -190,7 +223,14 @@ export const situationalTraitsForSkill = (
     const specializations = entry.specializations?.[skill.skillId];
     if (specializations && (!skill.specialization || !specializations.includes(skill.specialization))) return [];
     const tier = Math.max(1, trait.tier || 1);
-    return [{ traitId: entry.traitId, tier, value: entry.fixed ? entry.valuePerTier : entry.valuePerTier * tier, condition: entry.condition }];
+    return [
+      {
+        traitId: entry.traitId,
+        tier,
+        value: entry.fixed ? entry.valuePerTier : entry.valuePerTier * tier,
+        condition: entry.condition,
+      },
+    ];
   });
 
 /** Attack flag of Extra Joints (`PrepareAttackItemDto.modifiers.extraJoints`): +20 when the flexible limb helps. */
@@ -269,13 +309,22 @@ const elementalTier = (traits: ElementalTrait[] | undefined, traitId: string, el
     .reduce((max, trait) => Math.max(max, trait.tier || 1), 0);
 
 /** Modifier of the elemental talents against an element: +5 per tier of Resistance, -5 per tier of Susceptibility. */
-export const elementalModifier = (traits: ElementalTrait[] | undefined, element: Element | null | undefined): number => {
+export const elementalModifier = (
+  traits: ElementalTrait[] | undefined,
+  element: Element | null | undefined
+): number => {
   if (!element) return 0;
-  return ELEMENTAL_PER_TIER * (elementalTier(traits, ELEMENTAL_RESISTANCE, element) - elementalTier(traits, ELEMENTAL_SUSCEPTIBILITY, element));
+  return (
+    ELEMENTAL_PER_TIER *
+    (elementalTier(traits, ELEMENTAL_RESISTANCE, element) - elementalTier(traits, ELEMENTAL_SUSCEPTIBILITY, element))
+  );
 };
 
 /** Severity steps of a fixed critical of the element: -1 per 2 tiers of Resistance, +1 per 2 of Susceptibility. */
-export const elementalSeveritySteps = (traits: ElementalTrait[] | undefined, element: Element | null | undefined): number => {
+export const elementalSeveritySteps = (
+  traits: ElementalTrait[] | undefined,
+  element: Element | null | undefined
+): number => {
   if (!element) return 0;
   return (
     Math.floor(elementalTier(traits, ELEMENTAL_SUSCEPTIBILITY, element) / ELEMENTAL_TIERS_PER_SEVERITY) -
@@ -298,7 +347,11 @@ export const BREATH_HOLDING_MEDITATION_FACTOR = 3;
 /** Rounds of Breath Holding: 12 per level (at least 1), twice inactive, three times with Meditation. */
 export const breathHoldingRounds = (input: { level: number; inactive?: boolean; meditation?: boolean }): number => {
   const level = Math.max(1, Math.floor(input.level || 0));
-  const factor = input.meditation ? BREATH_HOLDING_MEDITATION_FACTOR : input.inactive ? BREATH_HOLDING_INACTIVE_FACTOR : 1;
+  const factor = input.meditation
+    ? BREATH_HOLDING_MEDITATION_FACTOR
+    : input.inactive
+      ? BREATH_HOLDING_INACTIVE_FACTOR
+      : 1;
   return BREATH_HOLDING_ROUNDS_PER_LEVEL * level * factor;
 };
 

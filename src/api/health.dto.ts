@@ -1,4 +1,3 @@
-
 // Health model shared by the strategic and the tactical modules (spec 013 §1): injuries with a stable UUID and
 // their origin, treatments, recovery, conditions and the healing log of a character.
 import type { RollModifier } from '../rmu/RollBreakdown';
@@ -22,7 +21,7 @@ export type InjuryFlag = 'permanent-risk' | 'limb-loss' | 'blinding' | 'paralysi
 
 export type BleedingControl = 'pressure' | 'stitches' | 'tourniquet' | 'cauterized' | 'magic';
 
-/** `hazard`: a fall or a falling object (workspace spec 077). */
+/** `hazard`: a fall or a falling object (workspace spec 077). `power-burn`: the hits of a cast (workspace spec 119). */
 export type InjurySourceKind = 'critical' | 'fumble' | 'fatigue' | 'manual' | 'poison' | 'hazard';
 
 /** Where an injury, an effect or a condition comes from. */
@@ -401,7 +400,8 @@ export type HpLogKind =
   | 'manual'
   | 'poison'
   | 'spasm'
-  | 'hazard';
+  | 'hazard'
+  | 'power-burn';
 
 export const HP_LOG_KINDS: HpLogKind[] = [
   'attack',
@@ -414,6 +414,7 @@ export const HP_LOG_KINDS: HpLogKind[] = [
   'poison',
   'spasm',
   'hazard',
+  'power-burn',
 ];
 
 /** A change of the hits of an actor round: negative is damage, positive healing. */
